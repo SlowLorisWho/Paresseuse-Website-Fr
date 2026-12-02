@@ -69,6 +69,7 @@ body {
 header {
     
     grid-column: 1 / 4;
+    grid-row: 1;
     padding: 24px 16px;
     display: flex;
     align-items: center;
@@ -102,6 +103,7 @@ p {
 
 nav {
     grid-column: 1 / 4;
+    grid-row: 2;
     height: 5vh;
     display: flex;
     position: sticky;
@@ -165,6 +167,8 @@ aside{
 }
 
 .sidebar-left {
+  grid-row: 3;
+  grid-column: 1;
   border: rgb(255, 183, 0) 2px solid;
   color: rgb(249, 205, 94);
   position: relative;
@@ -266,6 +270,8 @@ aside{
 
 /* RIGHT SIDE */
 .sidebar-right {
+  grid-row: 3;
+  grid-column: 3;
   background-image: url(images/GRANITE7.jpeg);
   color: rgb(255, 102, 0);
   border: red 2px solid;
@@ -357,30 +363,105 @@ aside{
 }
 
 article {
+  grid-row: 3;
+  grid-column: 2;
   height: auto; 
   display: grid;
   grid-template-columns: 1fr;
   /* Row 1 (image) stays 300px tall; Row 2 (text) grows to fit all content */
-  grid-template-rows: 300px auto; 
+  grid-template-rows: auto auto; 
   color: #eaeaea;
   align-items: center;
   justify-content: center;
 }
 
-.img-container {
-  grid-row: 1;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+.img-gallery {
+    grid-row: 1;
+    height: fit-content;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+   
+
+    border: 2px lime solid; 
+    border-bottom: 0;
+    color: rgba(255, 235, 235, 0.888);
+    overflow: hidden;
 }
 
-.big-img {
+.img-gallery ul {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: 2px lime solid;
-  border-bottom: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
 }
+
+.img-gallery li {
+  list-style-type: none;
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  height: 100%;
+}
+
+.gallery-img {
+  width: 100%;
+  min-width: 0;
+  display: block;
+}
+
+/* DOWNLOAD BUTTON */
+
+.download-photos {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2; /* Ensures your title stays on top of the video */
+  margin: 0;
+  font-family: t26-carbon, monospace;
+  font-size: 1em;
+  font-weight: bold;
+  background: lime;
+  text-decoration: none;
+  border-radius: 0px 0px 0px 10px;
+  padding: 0rem 0.3rem 0.4rem 0.3rem;
+  width: max-content;
+  color: rgba(0, 0, 0, 0.888);
+  transition: all .2s ease;
+
+}
+
+.download-photos:hover {
+  text-decoration: none;
+}
+
+.download-photos .material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24;
+
+  translate: 0 0.3rem;
+  scale: 1.3;
+  padding: 0.3rem 0.3rem 0.5rem 0.3rem;
+  transition: all .2s ease;
+}
+
+.download-photos .material-symbols-outlined:hover {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 700,
+  'GRAD' 0,
+  'opsz' 24;
+
+  translate: 0 0.3rem;
+}
+
+/* PARAGRAPH STYLING */
 
 .prgph {
   position: relative;
@@ -392,6 +473,39 @@ article {
 
 .prgph p {
   text-shadow: .1px 1px 1px black;
+}
+
+.prgph a {
+  display: inline-flex;       /* Aligns text and icon cleanly on one line */
+  align-items: center;        /* Vertically centers the icon with the text */
+  gap: 0.2rem;                /* Replaces your horizontal icon padding */
+  vertical-align: middle;     /* Keeps the button aligned with surrounding paragraph text */
+  text-decoration: none;
+  color: black;
+  font-family: t26-carbon, monospace;
+  font-size: 1em;
+  font-weight: bold;
+  padding: 2px 4px;
+  background: lime;
+  border-radius: 2px;
+  mix-blend-mode: lighten;
+  line-height: 1;
+}
+
+.prgph .material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 1.1em;           /* Sizes the icon naturally instead of using scale */
+  transition: all .2s ease;
+  /* Removed translate and padding that caused the top gap */
+}
+
+.press-release {
+  scale: 1;
+  transition: scale 0.2s ease;
+}
+
+.press-release:hover {
+  scale: 1.02;
 }
 
 /* Bottom Layer: Green Gradient */

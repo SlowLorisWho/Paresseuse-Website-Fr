@@ -13,20 +13,11 @@ body {
     display: grid;
     grid-template-columns: 50% 1fr;
     grid-gap: .5em;
-    grid-template-rows: auto auto auto auto 1fr auto ;
+    grid-template-rows: auto auto auto auto auto ;
     min-height: 100vh;
 }
 
-footer {
-    grid-row: 5;
-    grid-column: 1 / 4;
-    display: flex;
-    background: #eaeaea;
-    text-align: center;
-    justify-content: center;
 
-    border: red 2px solid;
-}
 
 
 /* HEADER STUFF */
@@ -120,6 +111,21 @@ nav ul li a:hover {
   
 }
 
+/* DESCRIPTION */
+
+.description {
+  grid-column: 1 / 4;
+  grid-row: 3;
+  text-align: center;
+  font-family: t26-carbon, monospace;
+  font-size: 1.5em;
+  margin: 1rem;
+
+  background: black;
+  color: yellow;
+  border: 2px yellow solid;
+}
+
 /* PRESS PAGE LINK */
 
 .press-release {
@@ -140,7 +146,7 @@ nav ul li a:hover {
 }
 
 .press-button {
-  grid-row: 3;
+  grid-row: 4;
   grid-column: 1;
   display: flex;
   justify-content: center;
@@ -172,7 +178,7 @@ nav ul li a:hover {
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: #0000005d .5px;;
+  -webkit-text-stroke: #0000005d .5px;
 }
 
 .press-button a:hover {
@@ -188,7 +194,7 @@ nav ul li a:hover {
 /* YT VIDEO */
 
 .yt-video {
-  grid-row: 3;
+  grid-row: 4;
   grid-column: 2;
   position: relative; /* Keeps the h2 badge locked to this box */
   width: 100%;
@@ -226,8 +232,8 @@ nav ul li a:hover {
 /* PHOTO GALLERY */
 
 .img-gallery {
-    grid-row: 4 / 6;
-    grid-column: 1 / 4;
+    grid-row: 5;
+    grid-column: 1 / 3;
     height: fit-content;
     position: relative;
 
@@ -235,14 +241,14 @@ nav ul li a:hover {
     flex-direction: column;
    
 
-    border: 2px #FF0033 solid;
+    border: 2px #14cb00 solid; 
     color: rgba(255, 235, 235, 0.888);
-    text-shadow: 1px 1px 1px #ba0126;
+    text-shadow: 1px 1px 1px #2d7d0d;
     overflow: hidden;
 }
 
 .img-gallery ul {
-  width: fit-content;
+  width: 100%;
   display: flex;
   margin: 0;
   padding: 0;
@@ -261,6 +267,7 @@ nav ul li a:hover {
 .gallery-img {
   width: 100%;
   min-width: 0;
+  display: block;
 }
 
 
@@ -274,10 +281,62 @@ nav ul li a:hover {
   font-family: t26-carbon, monospace;
   font-size: 1.4em;
   font-weight: bold;
-  background: linear-gradient(#FF0033, #ff486d);
+  background: #14cb00;
   border-radius: 0px 0px 10px 0px;
   padding: 0.2rem 0.3rem 0.3rem 0.3rem;
   width: max-content;
 
 }
 
+
+
+.download-photos {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2; /* Ensures your title stays on top of the video */
+  margin: 0;
+  font-family: t26-carbon, monospace;
+  font-size: 1.4em;
+  font-weight: bold;
+  background: #14cb00;
+  text-decoration: none;
+  border-radius: 0px 0px 0px 10px;
+  padding: 0rem 0.3rem 0.4rem 0.3rem;
+  width: max-content;
+  color: rgba(255, 235, 235, 0.888);
+  transition: all .2s ease;
+}
+
+.download-photos:hover {
+  background: #3cdd2a;
+  text-decoration: none;
+  color: rgb(255, 250, 161);
+  text-shadow: 1px 1px 3px #359310;
+}
+
+
+
+
+.download-photos .material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24;
+
+  translate: 0 0.3rem;
+  scale: 1.5;
+  padding: 0.5rem 0.5rem 0.7rem 0.5rem;
+  transition: all .2s ease;
+}
+
+.download-photos .material-symbols-outlined:hover {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 700,
+  'GRAD' 0,
+  'opsz' 24;
+
+  translate: 0 0.3rem;
+}
