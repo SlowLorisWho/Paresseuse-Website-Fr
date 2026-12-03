@@ -20,13 +20,16 @@ body {
 footer {
     grid-row: 5;
     grid-column: 1 / 4;
-    display: flex;
-    background: #eaeaea;
+    width: 100%;
+    font-family: t26-carbon, monospace;
+    font-size: 1.2em;
     text-align: center;
-    justify-content: center;
-
-    border: red 2px solid;
+    padding: 1em;
+    color: #ffffff;
+    text-shadow: -1px 1px 3px white;
 }
+
+
 
 
 /* HEADER STUFF */

@@ -373,21 +373,31 @@ article {
   color: #eaeaea;
   align-items: center;
   justify-content: center;
+  cursor: url('https://cdn.cursors-4u.net/css-previews/cute-green-flying-butterfly-58dce8a0-css.webp') 0 0, auto !important;
 }
 
-.img-gallery {
+div.img-gallery::after {  
+  content: '';
+  position: absolute;
+  inset: 0; /* Shorthand for top: 0; right: 0; bottom: 0; left: 0; */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 40%);
+  pointer-events: none; /* Lets clicks pass through to the image */
+} 
+
+.img-gallery, #scroll-box {
     grid-row: 1;
     height: fit-content;
     position: relative;
 
-    display: flex;
     flex-direction: column;
+    
    
 
     border: 2px lime solid; 
     border-bottom: 0;
     color: rgba(255, 235, 235, 0.888);
     overflow: hidden;
+    
 }
 
 .img-gallery ul {
@@ -395,10 +405,72 @@ article {
   display: flex;
   margin: 0;
   padding: 0;
+  scrollbar-width:none;
+  
+  
 
   overflow-x: scroll;
   scroll-snap-type: x mandatory;
+  anchor-name: --my-carousel;
+  
 }
+
+.img-gallery ul::scroll-button(*) {
+  position: absolute;
+  position-anchor: --my-carousel;
+  top: 0;
+  font-size: 1rem;
+  line-height: 1;
+  z-index: 3;
+  margin: 0;
+  font-weight: bold;
+  color: #00ff00;
+  filter: drop-shadow(0 0 2px lime);
+  opacity: 0.6;
+  background: none;
+  border: none;
+  text-decoration: none;
+  width: max-content;
+  transition: all .2s ease;
+  padding-top: 1rem;
+  vertical-align: middle;
+  cursor: url('https://cdn.cursors-4u.net/css-previews/cute-green-flying-butterfly-58dce8a0-css.webp') 0 0, auto !important;
+}
+
+
+
+.img-gallery ul::scroll-button(*):hover {
+  
+
+  opacity: 1;
+  scale: 1.1;
+}
+
+
+.img-gallery ul::scroll-button(*):active {
+  scale: 1.1;
+}
+
+.img-gallery ul::scroll-button(*):disabled {
+  opacity: 0.3;
+
+}
+
+.img-gallery ul::scroll-button(left) {
+  content: "〈" / "Previous";
+  left: calc(anchor(left));
+}
+
+.img-gallery ul::scroll-button(right) {
+  content: "〉" / "Next";
+  right: calc(anchor(right));
+}
+
+
+
+
+
+
 
 .img-gallery li {
   list-style-type: none;
@@ -409,28 +481,81 @@ article {
 
 .gallery-img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
   min-width: 0;
   display: block;
 }
+
+/* 1. Position the badge at the bottom-left and lift it above the ::after gradient */
+.slide-number {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+}
+
+/* 2. Style the green badge box and turn it into a 1x1 grid */
+.slide-no {
+  display: grid;
+  padding: 0.4rem 0.4rem 0.2rem 0.3rem;
+  line-height: 1;
+  font-family: t26-carbon, monospace;
+  font-size: 1rem;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+  background-color: lime;
+  border-radius: 0px 10px 0px 0px;
+}
+
+/* 3. Stack both spans in the exact same grid cell */
+.slide-nob,
+.hidden-sizer {
+  grid-area: 1 / 1;
+  justify-self: center;
+}
+
+/* 4. Hide the sizer visually while keeping its width in the layout */
+.hidden-sizer {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none; /* Prevents users from accidentally highlighting the dummy text */
+}
+
+.slide-no .material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 1,
+  'wght' 600,
+  'GRAD' 200,
+  'opsz' 20;
+
+  
+  font-size: 1rem;
+  vertical-align: middle;
+  translate: 0 -0.12rem;
+}
+
+
+
 
 /* DOWNLOAD BUTTON */
 
 .download-photos {
   position: absolute;
-  top: 0;
+  bottom: 0;
   right: 0;
-  z-index: 2; /* Ensures your title stays on top of the video */
+  z-index: 3;
   margin: 0;
-  font-family: t26-carbon, monospace;
-  font-size: 1em;
   font-weight: bold;
   background: lime;
   text-decoration: none;
-  border-radius: 0px 0px 0px 10px;
-  padding: 0rem 0.3rem 0.4rem 0.3rem;
+  border-radius: 10px 0px 0px 0px;
+  padding: 0;
   width: max-content;
   color: rgba(0, 0, 0, 0.888);
   transition: all .2s ease;
+  mix-blend-mode: screen;
+  font-size: 1rem;
 
 }
 
@@ -445,9 +570,8 @@ article {
   'GRAD' 0,
   'opsz' 24;
 
-  translate: 0 0.3rem;
-  scale: 1.3;
-  padding: 0.3rem 0.3rem 0.5rem 0.3rem;
+  
+  padding: 0.2rem 0.2rem 0.2rem 0.2rem;
   transition: all .2s ease;
 }
 
@@ -458,7 +582,6 @@ article {
   'GRAD' 0,
   'opsz' 24;
 
-  translate: 0 0.3rem;
 }
 
 /* PARAGRAPH STYLING */
@@ -492,6 +615,23 @@ article {
   line-height: 1;
 }
 
+.download-buttons {
+  display: flex;
+  gap: 1em;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-top: 1em;
+}
+
+.horse2 {
+  width: 4em;
+  height: auto;
+  align-self: center;
+  filter: hue-rotate(50deg) saturate(.5) contrast(200%) blur(.4px) brightness(200%) drop-shadow(0 0 2px #00ff00);
+  opacity: 0.9;
+  mix-blend-mode: screen;
+}
+
 .prgph .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   font-size: 1.1em;           /* Sizes the icon naturally instead of using scale */
@@ -499,14 +639,23 @@ article {
   /* Removed translate and padding that caused the top gap */
 }
 
-.press-release {
+.press-release,
+.press-photos {
   scale: 1;
-  transition: scale 0.2s ease;
+  transition: all 0.2s ease;
+  text-shadow: none;
+  background-color: lime;
+  box-shadow: none;
 }
 
-.press-release:hover {
-  scale: 1.02;
+.press-release:hover,
+.press-photos:hover {
+  background-color: #00b800;
+  box-shadow: inset 0px 0px 2px lime;
 }
+
+
+
 
 /* Bottom Layer: Green Gradient */
 .prgph::before {
@@ -602,10 +751,12 @@ article {
 }
 
 footer {
-    height: 10vh;
-    display: flex;
-    background: #eaeaea;
-    align-items: center;
+    font-family: t26-carbon, monospace;
+    font-size: 1.2em;
+    text-align: center;
+    padding: 1em;
+    color: #ffffff;
+    text-shadow: -1px 1px 3px white;
 }
 
 
