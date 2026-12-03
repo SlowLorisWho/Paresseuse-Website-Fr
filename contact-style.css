@@ -173,7 +173,9 @@ form {
     grid-template-columns: auto auto;
     grid-template-rows: auto auto auto;
     filter: drop-shadow(2px 2px 1px black);
+    cursor: url('https://cdn.cursors-4u.net/previews/pencil-fc10b960-32.webp') 32 32, auto !important;
 }
+
 
 
 
@@ -289,7 +291,9 @@ form button p:hover {
   width: 100%;
   height: auto;
   border: 2px solid cyan;
+  cursor: url('https://cdn.cursors-4u.net/previews/star-fish-3-4e03c924-32.webp') 32 32, auto !important;
 }
+
 
 
 #fishtank {
