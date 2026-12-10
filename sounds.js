@@ -63,11 +63,12 @@ document.querySelectorAll(".ui-sounds[data-sound]").forEach((el) => {
 
     const soundName = el.dataset.sound;
 
-    if (uiSounds.loaded && uiSounds.has(soundName)) {
+    if (uiSounds.loaded && uiSounds.has(soundName)) { 
       uiSounds.player(soundName).start();
     }
   });
 });
+
 
 // 2. Scroll sound for .img-gallery ul (with scroll-disabled checks)
 document.querySelectorAll(".img-gallery ul").forEach((scroller) => {
